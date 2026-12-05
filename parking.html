@@ -28,10 +28,25 @@
 .parkgo-mcp h2{font-size:clamp(30px,4.2vw,52px)}
 .parkgo-mcp .mcp-description{margin-top:16px;color:var(--muted);max-width:37ch}
 .parkgo-mcp .button{margin-top:18px}
-.parkgo-mcp .mcp-questions{margin:0;padding:0;list-style:none}
-.parkgo-mcp .mcp-questions li{padding:12px 0;border-top:1px solid #d6d6da}
-.parkgo-mcp .mcp-questions li:last-child{border-bottom:1px solid #d6d6da}
-.parkgo-mcp .mcp-questions b{display:block;font-size:.8rem;color:var(--muted);margin-bottom:3px}
+.parkgo-mcp .mcp-panel{align-items:start}
+.parkgo-mcp .mcp-demos{margin:0;min-width:0}
+.parkgo-mcp .mcp-sample-label{color:var(--muted);font-size:.8rem;margin-bottom:9px}
+.parkgo-mcp .mcp-questions{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.parkgo-mcp .mcp-questions li{display:grid;gap:7px}
+.parkgo-mcp .mcp-prompt{justify-self:end;background:#e8e8eb;color:var(--ink);font-size:.86rem;line-height:1.4;max-width:100%;padding:7px 10px;border-radius:11px 11px 4px 11px;overflow-wrap:anywhere}
+.parkgo-mcp .mcp-result{padding:12px;background:#111;color:#f5f5f7;border-radius:12px;min-width:0}
+.parkgo-mcp .mcp-result-main{display:flex;align-items:center;gap:7px;min-width:0}
+.parkgo-mcp .mcp-result-main>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.parkgo-mcp .mcp-result b{display:block;font-size:.93rem;line-height:1.3}
+.parkgo-mcp .mcp-result-detail,.parkgo-mcp .mcp-result-note{font-size:.74rem;color:#bdbdc3;line-height:1.4;margin-top:3px}
+.parkgo-mcp .mcp-result-metric{white-space:nowrap;line-height:1;font-size:.75rem;font-variant-numeric:tabular-nums}
+.parkgo-mcp .mcp-result-metric strong{font-size:clamp(21px,3vw,29px);margin-inline-end:3px}
+.parkgo-mcp .mcp-result-parking strong{color:#65d58a}
+.parkgo-mcp .mcp-route-badge{flex:none;display:grid;place-items:center;background:#c41e3a;color:#fff;border-radius:6px;min-width:34px;height:29px;font-size:.92rem;font-weight:750}
+.parkgo-mcp .mcp-line-dot{width:8px;height:8px;border-radius:50%;background:#84c44a;flex:none}
+.parkgo-mcp .mcp-bus-track{height:3px;margin:11px 4px 6px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to right,#f6506a 0 33%,#777 33% 100%)}
+.parkgo-mcp .mcp-bus-track i{width:6px;height:6px;border-radius:50%;background:#888}
+.parkgo-mcp .mcp-bus-track i:nth-child(2),.parkgo-mcp .mcp-bus-track i:last-child{background:#f6506a}
 html[lang="en"] .parkgo-mcp [hreflang="zh-Hant"],html:not([lang="en"]) .parkgo-mcp [hreflang="en"]{display:none}
 @media(max-width:700px){.parkgo-mcp{padding-inline:16px;margin-bottom:48px}.parkgo-mcp .mcp-panel{grid-template-columns:1fr}.product-hero .actions .mcp-jump{min-height:44px}}
 </style>
@@ -45,11 +60,47 @@ html[lang="en"] .parkgo-mcp [hreflang="zh-Hant"],html:not([lang="en"]) .parkgo-m
       <a class="button" href="https://parkgo-mcp-beta.chi-lio.workers.dev/about-mcp" hreflang="zh-Hant">查看接入方法</a>
       <a class="button" href="https://parkgo-mcp-beta.chi-lio.workers.dev/about-mcp?lang=en" hreflang="en" lang="en">See how to connect</a>
     </div>
-    <ul class="mcp-questions">
-      <li><b data-zh="巴士到站" data-en="Bus arrivals">巴士到站</b><span data-zh="2A 下一班幾時到荷蘭花園？" data-en="When is the next 2A at Holland Garden?">2A 下一班幾時到荷蘭花園？</span></li>
-      <li><b data-zh="停車場空位" data-en="Public parking">停車場空位</b><span data-zh="南灣（栢湖）停車場仲有冇位？" data-en="Are there spaces at Nam Van (Pak Wu) car park?">南灣（栢湖）停車場仲有冇位？</span></li>
-      <li><b data-zh="輕軌班次" data-en="Light rail departures">輕軌班次</b><span data-zh="蓮花站下一班輕軌幾時到？" data-en="When is the next train at Lotus station?">蓮花站下一班輕軌幾時到？</span></li>
-    </ul>
+    <figure class="mcp-demos">
+      <figcaption class="mcp-sample-label" data-zh="卡片示例 · 非即時資料" data-en="Example cards · not live data">卡片示例 · 非即時資料</figcaption>
+      <ul class="mcp-questions">
+        <li>
+          <p class="mcp-prompt" data-zh="2A 下一班幾時到荷蘭花園？" data-en="When is the next 2A at Holland Garden?">2A 下一班幾時到荷蘭花園？</p>
+          <div class="mcp-result mcp-result-bus">
+            <div class="mcp-result-main">
+              <span class="mcp-route-badge">2A</span>
+              <div><b data-zh="荷蘭花園" data-en="Holland Garden">荷蘭花園</b><p class="mcp-result-detail" data-zh="澳巴 · M59" data-en="TCM · M59">澳巴 · M59</p></div>
+              <p class="mcp-result-metric"><strong>3</strong><span data-zh="分鐘" data-en="min">分鐘</span></p>
+            </div>
+            <div class="mcp-bus-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="mcp-result-note" data-zh="距離 2 站" data-en="2 stops away">距離 2 站</p>
+          </div>
+        </li>
+        <li>
+          <p class="mcp-prompt" data-zh="南灣（栢湖）停車場仲有冇位？" data-en="Are there spaces at Nam Van (Pak Wu) car park?">南灣（栢湖）停車場仲有冇位？</p>
+          <div class="mcp-result mcp-result-parking">
+            <div class="mcp-result-main">
+              
+              <div><b data-zh="南灣（栢湖）停車場" data-en="Nam Van (Pak Wu) car park">南灣（栢湖）停車場</b><p class="mcp-result-detail" data-zh="輕型汽車空位" data-en="Car spaces available">輕型汽車空位</p></div>
+              <p class="mcp-result-metric"><strong>295</strong><span data-zh="個" data-en="">個</span></p>
+            </div>
+            
+            
+          </div>
+        </li>
+        <li>
+          <p class="mcp-prompt" data-zh="蓮花站下一班輕軌幾時到？" data-en="When is the next train at Lotus station?">蓮花站下一班輕軌幾時到？</p>
+          <div class="mcp-result mcp-result-rail">
+            <div class="mcp-result-main">
+              <span class="mcp-line-dot" aria-hidden="true"></span>
+              <div><b data-zh="蓮花站" data-en="Lotus station">蓮花站</b><p class="mcp-result-detail" data-zh="氹仔線 · 往媽閣" data-en="Taipa Line · towards Barra">氹仔線 · 往媽閣</p></div>
+              <p class="mcp-result-metric"><strong>15:08</strong></p>
+            </div>
+            
+            <p class="mcp-result-note" data-zh="按公開時刻表估算" data-en="Published timetable estimate">按公開時刻表估算</p>
+          </div>
+        </li>
+      </ul>
+    </figure>
   </div>
 </section>
 <section class="gallery-section"><div class="section-heading"><p class="eyebrow">A CLOSER LOOK</p><h2 class="" data-zh="看看實際畫面。" data-en="Take a closer look.">看看實際畫面。</h2><p class="" data-zh="官方 App Store 截圖，點選即可放大。" data-en="Official App Store screenshots. Select to enlarge.">官方 App Store 截圖，點選即可放大。</p></div><div class="gallery"><button class="shot" data-gallery="parkgo" data-index="0" aria-label="parkgo screenshot 1"><img src="assets/parkgo-1.jpg" alt="parkgo 官方截圖 1" width="740" height="1600" decoding="async"></button><button class="shot" data-gallery="parkgo" data-index="1" aria-label="parkgo screenshot 2"><img src="assets/parkgo-2.jpg" alt="parkgo 官方截圖 2" width="740" height="1600" decoding="async"></button><button class="shot" data-gallery="parkgo" data-index="2" aria-label="parkgo screenshot 3"><img src="assets/parkgo-3.jpg" alt="parkgo 官方截圖 3" width="740" height="1600" decoding="async"></button><button class="shot" data-gallery="parkgo" data-index="3" aria-label="parkgo screenshot 4"><img src="assets/parkgo-4.jpg" alt="parkgo 官方截圖 4" width="740" height="1600" decoding="async"></button><button class="shot" data-gallery="parkgo" data-index="4" aria-label="parkgo screenshot 5"><img src="assets/parkgo-5.jpg" alt="parkgo 官方截圖 5" width="740" height="1600" decoding="async"></button><button class="shot" data-gallery="parkgo" data-index="5" aria-label="parkgo screenshot 6"><img src="assets/parkgo-6.jpg" alt="parkgo 官方截圖 6" width="740" height="1600" decoding="async"></button></div></section><section class="parkgo-faq" id="questions" aria-labelledby="questions-title"><p class="eyebrow">ABOUT MACAO PARKGO</p><h2 id="questions-title" data-zh="澳門出行，常見問題。" data-en="Getting around Macao: common questions.">澳門出行，常見問題。</h2><details><summary data-zh="澳泊係咩 App？" data-en="What is Macao ParkGo?">澳泊係咩 App？</summary><p data-zh="澳泊 Macao ParkGo 係澳門出行 App，可查詢巴士到站、站對站路線同停車場車位，方便安排日常出行。" data-en="Macao ParkGo is a travel app for Macao. It brings together bus arrivals, stop-to-stop route searches and parking availability for everyday journeys.">澳泊 Macao ParkGo 係澳門出行 App，可查詢巴士到站、站對站路線同停車場車位，方便安排日常出行。</p></details><details><summary data-zh="點樣查澳門巴士幾時到站？" data-en="How can I check bus arrivals in Macao?">點樣查澳門巴士幾時到站？</summary><p data-zh="喺澳泊查看附近巴士站，或者搜尋路線同站點，即可查閱到站資訊。亦可輸入起點同目的地，搜尋合適嘅巴士路線。" data-en="Find a nearby bus stop or search for a route or stop in Macao ParkGo to check arrivals. Enter a starting point and destination to find suitable bus routes.">喺澳泊查看附近巴士站，或者搜尋路線同站點，即可查閱到站資訊。亦可輸入起點同目的地，搜尋合適嘅巴士路線。</p></details><details><summary data-zh="點樣搵附近有位嘅停車場？" data-en="How can I find nearby parking spaces?">點樣搵附近有位嘅停車場？</summary><p data-zh="喺澳泊以地圖或列表比較附近停車場，查看私家車、電單車及充電車位資訊，再開啟導航。" data-en="Compare nearby car parks on the map or in a list, check car, motorcycle and charging-space information, then open directions.">喺澳泊以地圖或列表比較附近停車場，查看私家車、電單車及充電車位資訊，再開啟導航。</p></details><details><summary data-zh="iPhone 同 Android 點樣下載澳泊？" data-en="Where can I download Macao ParkGo?">iPhone 同 Android 點樣下載澳泊？</summary><p data-zh="iPhone 用戶可經本頁 App Store 連結下載澳泊。Android 用戶可經本頁 Android APK 連結下載。" data-en="Download Macao ParkGo for iPhone using the App Store link on this page. Android users can use the Android APK link.">iPhone 用戶可經本頁 App Store 連結下載澳泊。Android 用戶可經本頁 Android APK 連結下載。</p></details></section><section class="download"><img class="app-icon" src="assets/app-icon.png" alt="澳泊 Macao ParkGo" width="96" height="96"><h2 class="" data-zh="下一段旅程，由澳泊開始。" data-en="Make your next journey a little easier.">下一段旅程，由澳泊開始。</h2><div class="actions"><a class="store-badge" href="https://apps.apple.com/mo/app/id6767880155" aria-label="在 App Store 下載"><img src="assets/app-store-zh.svg" data-badge alt="在 App Store 下載" width="144" height="48"></a><a class="store-badge apk-badge" href="https://github.com/HiNesslio/parkgo-android-releases/releases/latest/download/app-release.apk" aria-label="下載 Android APK"><img src="assets/android-apk-zh.svg" data-apk-badge alt="下載 Android APK" width="144" height="48"></a></div></section></main><footer><div class="footer-links"><a href="support.html"><span class="" data-zh="技術支援" data-en="Support">技術支援</span></a><a href="privacy.html"><span class="" data-zh="私隱政策" data-en="Privacy">私隱政策</span></a><a href="https://www.threads.com/@macaoparkgo">Threads</a></div><div class="signature"><span>Chi Hin Lio</span><a href="mailto:chi.lio@icloud.com">chi.lio@icloud.com</a></div></footer><dialog class="viewer" aria-label="App screenshot"><button class="close" aria-label="Close">×</button><button class="prev" aria-label="Previous screenshot">‹</button><img src="assets/parkgo-1.jpg" alt=""><button class="next" aria-label="Next screenshot">›</button><p class="counter" aria-live="polite"></p></dialog></body></html>
